@@ -3,9 +3,23 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
+#include <zephyr/dt-bindings/clock/sun8i_t153_rtc_ccu.h>
+
 / {
 	#address-cells = <1>;
 	#size-cells = <1>;
+
+	hosc: clock-24m {
+		compatible = "fixed-clock";
+		clock-frequency = <24000000>;
+		#clock-cells = <0>;
+	};
+
+	iosc: clock-16m {
+		compatible = "fixed-clock";
+		clock-frequency = <16000000>;
+		#clock-cells = <0>;
+	};
 
 	soc: soc {
 		compatible = "simple-bus";
@@ -17,6 +31,14 @@
 			compatible = "syscon";
 			reg = <0x02002000 0x1000>;
 			status = "disabled";
+
+			ccu_clk: clock-controller {
+				compatible = "allwinner,sun8i-t153-ccu-clk";
+				clocks = <&hosc>, <&rtc_ccu CLK_OSC32K>, <&iosc>;
+				clock-names = "hosc", "losc", "iosc";
+				#clock-cells = <1>;
+				status = "disabled";
+			};
 		};
 
 		uart0: serial@2600000 {
@@ -36,6 +58,13 @@
 		pio: syscon@3604000 {
 			compatible = "syscon";
 			reg = <0x03604000 0x900>;
+			status = "disabled";
+		};
+
+		rtc_ccu: clock-controller@7090000 {
+			compatible = "allwinner,sun8i-t153-rtc-ccu";
+			reg = <0x07090000 0x328>;
+			#clock-cells = <1>;
 			status = "disabled";
 		};
 	};

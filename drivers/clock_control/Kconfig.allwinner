@@ -1,0 +1,18 @@
+# SPDX-FileCopyrightText: Copyright The Zephyr Project Contributors
+# SPDX-License-Identifier: Apache-2.0
+
+config CLOCK_CONTROL_T153_CCU
+	bool "Allwinner T153 CCU clock control"
+	default y
+	depends on DT_HAS_ALLWINNER_SUN8I_T153_CCU_CLK_ENABLED
+	select SYSCON
+	select CLOCK_CONTROL_FIXED_RATE_CLOCK
+	help
+	  Enable the Allwinner T153 CCU clock controller driver.
+
+config CLOCK_CONTROL_T153_CCU_INIT_PRIORITY
+	int "T153 CCU clock control initialization priority"
+	default 60
+	depends on CLOCK_CONTROL_T153_CCU
+	help
+	  Initialize the T153 CCU after its syscon and input clock devices.

@@ -1,0 +1,23 @@
+# SPDX-FileCopyrightText: Copyright The Zephyr Project Contributors
+# SPDX-License-Identifier: Apache-2.0
+
+description: |
+  Allwinner T153 RTC clock controller.
+
+  The OSC32K output supplies the main CCU's LOSC input. Its source is
+  selected between the divided internal RC oscillator and the external
+  low-frequency oscillator.
+
+compatible: "allwinner,sun8i-t153-rtc-ccu"
+
+include: [clock-controller.yaml, base.yaml]
+
+properties:
+  reg:
+    required: true
+
+  "#clock-cells":
+    const: 1
+
+clock-cells:
+  - clkid
