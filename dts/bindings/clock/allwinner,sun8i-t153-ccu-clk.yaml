@@ -1,0 +1,30 @@
+# SPDX-FileCopyrightText: Copyright The Zephyr Project Contributors
+# SPDX-License-Identifier: Apache-2.0
+
+description: |
+  Allwinner T153 Clock Control Unit (CCU) clock controller.
+
+  This node is a child of the CCU syscon node. Its input clocks are the
+  high-frequency oscillator (HOSC), the low-frequency clock supplied by
+  the RTC clock controller (LOSC), and the internal RC oscillator (IOSC).
+
+compatible: "allwinner,sun8i-t153-ccu-clk"
+
+include: [clock-controller.yaml, base.yaml]
+
+properties:
+  clocks:
+    required: true
+    min-len: 3
+    max-len: 3
+    description: HOSC, LOSC, and IOSC input clocks, in that order.
+
+  clock-names:
+    required: true
+    const: ["hosc", "losc", "iosc"]
+
+  "#clock-cells":
+    const: 1
+
+clock-cells:
+  - clkid
