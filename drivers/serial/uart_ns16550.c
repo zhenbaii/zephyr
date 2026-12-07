@@ -659,13 +659,17 @@ static int uart_ns16550_configure(const struct device *dev,
 	uint32_t pclk = 0U;
 	int ret;
 
-	k_spinlock_key_t key = k_spin_lock(&dev_data->lock);
-
 #if defined(CONFIG_PINCTRL)
+	/* Pinctrl may log errors through this UART, so apply it before locking. */
 	if (dev_cfg->pincfg != NULL) {
-		pinctrl_apply_state(dev_cfg->pincfg, PINCTRL_STATE_DEFAULT);
+		ret = pinctrl_apply_state(dev_cfg->pincfg, PINCTRL_STATE_DEFAULT);
+		if (ret != 0) {
+			return ret;
+		}
 	}
 #endif
+
+	k_spinlock_key_t key = k_spin_lock(&dev_data->lock);
 
 #ifdef CONFIG_UART_INTERRUPT_DRIVEN
 	dev_data->iir_cache = 0U;

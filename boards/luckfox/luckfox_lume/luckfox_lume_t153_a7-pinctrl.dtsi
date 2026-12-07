@@ -1,0 +1,15 @@
+/*
+ * SPDX-FileCopyrightText: Copyright The Zephyr Project Contributors
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+#include <zephyr/dt-bindings/pinctrl/sun8i-t153-pinctrl.h>
+
+&pinctrl {
+	uart0_default: uart0-default {
+		group1 {
+			pinmux = <T153_PINMUX(T153_BANK_B, 9, 2)>,
+				 <T153_PINMUX(T153_BANK_B, 10, 2)>;
+		};
+	};
+};

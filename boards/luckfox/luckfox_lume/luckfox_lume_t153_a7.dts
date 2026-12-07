@@ -6,6 +6,7 @@
 /dts-v1/;
 
 #include <allwinner/t153_a7.dtsi>
+#include "luckfox_lume_t153_a7-pinctrl.dtsi"
 
 / {
 	compatible = "luckfox,lume";
@@ -36,6 +37,16 @@
 };
 
 &uart0 {
+	pinctrl-0 = <&uart0_default>;
+	pinctrl-names = "default";
 	current-speed = <115200>;
+	status = "okay";
+};
+
+&pio {
+	status = "okay";
+};
+
+&pinctrl {
 	status = "okay";
 };

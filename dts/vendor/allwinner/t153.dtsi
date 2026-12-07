@@ -37,6 +37,11 @@
 			compatible = "syscon";
 			reg = <0x03604000 0x900>;
 			status = "disabled";
+
+			pinctrl: pin-controller {
+				compatible = "allwinner,sun8i-t153-pinctrl";
+				status = "disabled";
+			};
 		};
 	};
 };

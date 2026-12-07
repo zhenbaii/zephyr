@@ -1,0 +1,43 @@
+# SPDX-FileCopyrightText: Copyright The Zephyr Project Contributors
+# SPDX-License-Identifier: Apache-2.0
+
+description: Allwinner T153 pin controller.
+
+compatible: "allwinner,sun8i-t153-pinctrl"
+
+include: base.yaml
+
+child-binding:
+  description: |
+    T153 pin configuration state nodes.
+
+  child-binding:
+    description: |
+      T153 pin configuration group.
+
+      Each group within the same state node contains pins sharing the same
+      electrical configuration.
+
+    include:
+      - name: pincfg-node.yaml
+        property-allowlist:
+          - bias-disable
+          - bias-pull-up
+          - bias-pull-down
+
+    properties:
+      pinmux:
+        type: array
+        required: true
+        description: |
+          Pin multiplexing configuration for pins in this group.
+          Each element is a 32-bit value encoded as follows:
+          - Bits [3:0]: mux function selector.
+          - Bits [7:4]: reserved.
+          - Bits [15:8]: pin number within the bank.
+          - Bits [23:16]: bank index (A = 0, ..., J = 9, K = 10).
+          - Bits [31:24]: reserved.
+
+          Reserved bits must be zero.
+          Use T153_PINMUX(bank, pin, mux) from sun8i-t153-pinctrl.h
+          to construct each element.
