@@ -75,3 +75,7 @@
 	interrupts = <GIC_SPI 2 IRQ_TYPE_LEVEL IRQ_DEFAULT_PRIORITY>;
 	clock-frequency = <24000000>;
 };
+
+&wdt_cpux {
+	interrupts = <GIC_SPI 63 IRQ_TYPE_LEVEL IRQ_DEFAULT_PRIORITY>;
+};

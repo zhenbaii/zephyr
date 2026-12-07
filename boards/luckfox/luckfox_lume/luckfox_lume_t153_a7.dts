@@ -21,6 +21,10 @@
 		reg = <0x40a00000 0x01600000>;
 		device_type = "memory";
 	};
+
+	aliases {
+		watchdog0 = &wdt_cpux;
+	};
 };
 
 &cpu0 {
@@ -37,5 +41,9 @@
 
 &uart0 {
 	current-speed = <115200>;
+	status = "okay";
+};
+
+&wdt_cpux {
 	status = "okay";
 };

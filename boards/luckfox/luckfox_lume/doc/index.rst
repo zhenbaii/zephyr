@@ -188,6 +188,42 @@ The UART0 console should display:
 This loads Zephyr into RAM only; reset the board and interrupt autoboot to
 run another build.
 
+Watchdog (Cortex-A7)
+===================
+
+The Cortex-A7 target exposes ``WDT_CPUX`` through the ``watchdog0`` alias.
+It supports one timeout channel and whole-system reset with
+:c:macro:`WDT_FLAG_RESET_SOC`. The counter uses the 24 MHz oscillator divided
+by 750. Supported timeout requests range from 500 ms to 64 seconds and are
+rounded up to the next hardware interval. Callbacks, windowed feeding,
+CPU-core-only reset and pause options are not supported; pass ``0`` to
+:c:func:`wdt_setup` for its options argument.
+
+Build the :zephyr:code-sample:`watchdog` sample with:
+
+.. zephyr-app-commands::
+   :zephyr-app: samples/drivers/watchdog
+   :board: luckfox_lume/t153/a7
+   :goals: build
+   :gen-args: -DCONFIG_WDT_DISABLE_AT_BOOT=y -DEXTRA_CFLAGS=-DWDG_FEED_INTERVAL=500U
+
+Package and load the image using the Cortex-A7 procedure above. This configuration
+feeds the watchdog five times at 500 ms intervals, then stops feeding and waits
+for the 1-second timeout to expire.
+A watchdog reset does not configure U-Boot to reload Zephyr; automatic
+recovery to Zephyr requires an appropriate boot configuration.
+
+By default, driver initialization preserves an already-running watchdog
+left by the boot firmware. Set :kconfig:option:`CONFIG_WDT_DISABLE_AT_BOOT`
+to stop it during initialization. Otherwise, an application must call
+:c:func:`wdt_disable` before installing its own timeout on an inherited
+running instance.
+
+Feeding and timeout-triggered reset back to U-Boot have been verified on hardware
+with a 1-second timeout. Other timeout intervals, disable/reinstall behavior and
+the full reset scope have not been verified on hardware. The E907 watchdog
+instance remains disabled and is not part of this target's validation.
+
 Debugging
 =========
 

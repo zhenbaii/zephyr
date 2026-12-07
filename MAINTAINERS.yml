@@ -432,8 +432,11 @@ Allwinner Platforms:
   files:
     - boards/luckfox/luckfox_lume/
     - boards/xunlong/opi_zero2w/
+    - drivers/watchdog/Kconfig.allwinner_t153
+    - drivers/watchdog/wdt_allwinner_t153.c
     - dts/arm/allwinner/
     - dts/arm64/allwinner/
+    - dts/bindings/watchdog/allwinner,*
     - dts/riscv/allwinner/
     - dts/vendor/allwinner/
     - soc/allwinner/

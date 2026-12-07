@@ -7,6 +7,12 @@
 	#address-cells = <1>;
 	#size-cells = <1>;
 
+	hosc: clock-24m {
+		compatible = "fixed-clock";
+		clock-frequency = <24000000>;
+		#clock-cells = <0>;
+	};
+
 	soc: soc {
 		compatible = "simple-bus";
 		ranges;
@@ -36,6 +42,20 @@
 		pio: syscon@3604000 {
 			compatible = "syscon";
 			reg = <0x03604000 0x900>;
+			status = "disabled";
+		};
+
+		wdt_cpux: watchdog@2050000 {
+			compatible = "allwinner,sun8i-t153-wdt";
+			reg = <0x02050000 0x1c>;
+			clocks = <&hosc>;
+			status = "disabled";
+		};
+
+		wdt_mcu: watchdog@1a02000 {
+			compatible = "allwinner,sun8i-t153-wdt";
+			reg = <0x01a02000 0x1c>;
+			clocks = <&hosc>;
 			status = "disabled";
 		};
 	};

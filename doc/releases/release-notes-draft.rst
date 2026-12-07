@@ -282,6 +282,13 @@ Other notable changes
     :c:func:`k_thread_cpu_mask_enable` while it is not runnable (before it is started, or while
     it is blocked or suspended).
 
+* Watchdog
+
+  * Allwinner T153 Cortex-A7 applications can use the watchdog API for
+    hardware-supervised whole-system reset, with timeout requests from
+    500 ms to 64 seconds. See :zephyr:board:`luckfox_lume` for clock and
+    boot-firmware handoff requirements.
+
 ..
   Any more descriptive subsystem or driver changes. Do you really want to write
   a paragraph or is it enough to link to the documentation of the change?

@@ -1,0 +1,15 @@
+# SPDX-FileCopyrightText: Copyright The Zephyr Project Contributors
+# SPDX-License-Identifier: Apache-2.0
+
+config WDT_ALLWINNER_T153
+	bool "Allwinner T153 watchdog driver"
+	default y
+	depends on DT_HAS_ALLWINNER_SUN8I_T153_WDT_ENABLED
+	select CLOCK_CONTROL
+	select CLOCK_CONTROL_FIXED_RATE_CLOCK if DT_HAS_FIXED_CLOCK_ENABLED
+	select HAS_WDT_DISABLE_AT_BOOT
+	select HAS_WDT_NO_CALLBACKS
+	help
+	  Enable the Allwinner T153 watchdog with a 24 MHz input clock divided
+	  by 750. The driver supports one timeout channel and whole-system
+	  reset. Interrupt callbacks and pause options are not supported.

@@ -1,0 +1,18 @@
+# SPDX-FileCopyrightText: Copyright The Zephyr Project Contributors
+# SPDX-License-Identifier: Apache-2.0
+
+description: Allwinner T153 watchdog timer
+
+compatible: "allwinner,sun8i-t153-wdt"
+
+include: base.yaml
+
+properties:
+  reg:
+    required: true
+
+  clocks:
+    required: true
+    description: |
+      The 24 MHz input clock divided by 750 inside the watchdog. A single
+      clock with a zero-cell specifier is required.

@@ -9,3 +9,5 @@ arch: arm
 ram: 22528
 toolchain:
   - zephyr
+supported:
+  - watchdog
